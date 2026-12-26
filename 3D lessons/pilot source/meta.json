@@ -1,0 +1,103 @@
+{
+ "id": "97c3pf8h2h",
+ "doi": {
+  "id": "10.17632/97c3pf8h2h.1",
+  "status": "allocated",
+  "prefix": "10.17632"
+ },
+ "name": "Data of 3D models of human jaw with teeth, ligaments, and bone structures",
+ "description": "This dataset contains the necessary files to obtain the complete geometry of a human jaw, including its 14 teeth and the corresponding 14 periodontal ligaments. Independent models at the bone level of the alveolar and cortical bones, as well as of the teeth and ligaments, have been attached. All these models are available in .iges, .stl, and .sedoc formats. Additionally, a file with the complete assembly of all these geometries is included, which is ready to be used in Space Claim. \nThis setup offers the advantage that the models can be used in any finite element analysis software to study stresses and deformations in orthodontic research or maxillofacial surgery.\nThis dataset includes STL and IGES files for finite element model simulations on the mandible, teeth, and ligaments in environments where it is desired to understand the stresses or deformations of these structures to biomechanical assessment.\nThis dataset is organized into three main folders. The first folder, named \"Bones\", includes two subfolders: \"Cancellous\" and \"Cortical\". Each of these subfolders contains three files representing models in different formats: .iges, .stl, and .sedoc, the latter being a native format of the Space Claim software from ANSYS R1 2020. The second folder, called \"PDL\", houses the models of the periodontal ligaments for teeth 37 to 47 in the same three aforementioned formats. These models are identified with a nomenclature that begins with the letter L followed by the corresponding tooth number. The third folder, \"Teeth\", contains the models of the mandibular teeth 37 to 47 in the same formats, with a nomenclature that starts with the letter D followed by the tooth number. Additionally, a file named \"Assembly Lower Jaw Dataset Space Claim\" is included, which contains the geometry of the complete lower jaw assembly, incorporating its 14 teeth and 14 periodontal ligaments.",
+ "version": 1,
+ "contributors": [
+  {
+   "profile_id": "2cbf9ac1-db2e-40cf-b141-7d5d7fe033c6",
+   "first_name": "CRISTIAN",
+   "last_name": "DIAZ"
+  },
+  {
+   "institution": {
+    "id": "02d3819d-c6dd-5039-b901-8833c146d5eb",
+    "name": "Universidad Autonoma de Occidente",
+    "ror_id": "https://ror.org/02drkkh02"
+   },
+   "contribution": "Collaboration in the segmentation of structures.",
+   "profile_id": "b0dc9d27-bce3-41f9-9999-f5723ceab3ad",
+   "first_name": "Carlos andres",
+   "last_name": "Ferro Sanchez",
+   "orcid_id": "0009-0004-4872-9869"
+  },
+  {
+   "institution": {
+    "id": "02d3819d-c6dd-5039-b901-8833c146d5eb",
+    "name": "Universidad Autonoma de Occidente",
+    "ror_id": "https://ror.org/02drkkh02"
+   },
+   "contribution": "Collaboration in the segmentation of structures.",
+   "profile_id": "8b058f11-3aeb-3b5a-bdfb-4e6fa3d3bb60",
+   "first_name": "Oscar",
+   "last_name": "Campo",
+   "orcid_id": "0000-0002-5007-9613"
+  }
+ ],
+ "versions": [
+  {
+   "version": 1,
+   "available": true,
+   "publish_date": "2024-08-06T19:06:36.367Z"
+  }
+ ],
+ "articles": [],
+ "categories": [
+  {
+   "id": "data.elsevier.com/vocabulary/OmniScience/Concept-189706460",
+   "label": "Bioengineering"
+  },
+  {
+   "id": "data.elsevier.com/vocabulary/OmniScience/Concept-192557321",
+   "label": "Biomechanics"
+  },
+  {
+   "id": "data.elsevier.com/vocabulary/OmniScience/Concept-257939418",
+   "label": "Dental Biomechanics"
+  }
+ ],
+ "institutions": [
+  {
+   "id": "02d3819d-c6dd-5039-b901-8833c146d5eb",
+   "name": "Universidad Autonoma de Occidente",
+   "ror_id": "https://ror.org/02drkkh02"
+  }
+ ],
+ "available": true,
+ "method": "To obtain these models, a DICOM file from a skeletal Class I patient without orthodontic history was used. Due to the limitations of DICOM segmentation for obtaining precise geometries of the crowns, an intraoral scan was performed with an iTero Element 2®, which creates a 3D image with a resolution of 34.20 pts/mm² and an accuracy of 94.53µm.\n\nThe segmentation was carried out in 3D Slicer, processing the DICOM file and segmenting the lower jaw using thresholding (726-10081 HU) and tools such as “Scissors” and “Logical Operators”. The cortical and alveolar bone was manually segmented using thresholding and “Level Tracing”. The teeth were segmented with an adjusted threshold (1200-5202 HU) using tools like “Islands” and “Smoothing”.\n\nThe scanned crowns were merged with the segmented tooth files in Meshmixer, creating solid elements in their correct position. The periodontal ligament was modeled by creating an external layer around the roots with a radial extrusion of 0.25 mm.\n\nThe preparation of the models for simulation included remeshing in 3Matic at 0.25 mm, error correction, and exporting in STL format. In Rhino 7.0, a quadrangular NURBS remeshing was performed, exporting the files in IGES format.\n",
+ "size": 0,
+ "owner": {
+  "profile_id": "2cbf9ac1-db2e-40cf-b141-7d5d7fe033c6",
+  "first_name": "CRISTIAN",
+  "last_name": "DIAZ"
+ },
+ "channel": "WEB",
+ "owner_id": "2cbf9ac1-db2e-40cf-b141-7d5d7fe033c6",
+ "publish_date": "2024-08-06T19:06:36.367Z",
+ "data_licence": {
+  "id": "01d9c749-3c4d-4431-9df3-620b2dcfe144",
+  "description": "You can share, copy and modify this dataset so long as you give appropriate credit, provide a link to the CC BY license, and indicate if changes were made, but you may not do so in a way that suggests the rights holder has endorsed you or your use of the dataset. Note that further permission may be required for any content within the dataset that is identified as belonging to a third party.",
+  "url": "http://creativecommons.org/licenses/by/4.0",
+  "category": "Creative",
+  "short_name": "CC BY 4.0",
+  "full_name": "Creative Commons Attribution 4.0 International"
+ },
+ "related_links": [],
+ "funders": [],
+ "customer_id": "7377952c-6404-4428-bbfc-77242cfc301e",
+ "modified_on": "2024-08-06T03:30:24.815Z",
+ "created_on": "2024-08-05T03:07:54.777Z",
+ "confidential": false,
+ "links": {
+  "view": "https://data.mendeley.com/datasets/97c3pf8h2h"
+ },
+ "repository": {
+  "id": "MENDELEY_DATA",
+  "name": "Mendeley Data"
+ }
+}

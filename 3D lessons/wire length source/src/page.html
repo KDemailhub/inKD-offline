@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lower 2x4: torque pilot</title>
+<style>/*FONTS*/
+:root{--ink:#f3f6f9;--dim:#a9b4c0;--card:rgba(22,27,34,.94);--line:rgba(255,255,255,.1);--btn:rgba(255,255,255,.07);--on:#ffb547;--onink:#241600;--sky:#7cc7ff;--hot:#ffb547;color-scheme:dark}
+:root[data-light=true]{--ink:#141a21;--dim:#53606d;--card:rgba(255,255,255,.92);--line:rgba(15,25,35,.12);--btn:rgba(15,25,35,.06);--on:#10588f;--onink:#fff;--sky:#0f6fb5;--hot:#b34a00;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#11151a;color:var(--ink);font:500 16px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:var(--btn);border:0;border-radius:12px;padding:8px 12px;min-height:38px;cursor:pointer;transition:background .16s,transform .16s}button:hover{background:color-mix(in srgb,var(--btn),var(--ink) 9%)}button:active{transform:scale(.97)}button:disabled{opacity:.3;cursor:default}button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:700}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}#c,#over{position:fixed;inset:0;width:100%;height:100%;display:block}#c{touch-action:none;cursor:grab}#c:active{cursor:grabbing}#over{pointer-events:none}
+body>*:not(#c){opacity:0;transition:opacity .5s}body.on>*:not(#c){opacity:1}
+header{position:fixed;left:20px;right:344px;top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}header>button{background:var(--card)}header h1{font-size:17px;font-weight:700;margin:0 8px 0 0}
+#views{display:flex;gap:4px;background:var(--card);border-radius:16px;padding:4px}#views button{background:none}#views button[aria-pressed=true]{background:var(--on)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px}
+#panel{position:fixed;right:16px;top:16px;bottom:16px;width:312px;padding:18px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--btn) transparent;display:flex;flex-direction:column;gap:16px}
+#panel h2{font-size:14px;font-weight:700;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}#panel h2 output{font-weight:600;color:var(--dim);text-align:right}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 0;min-width:fit-content;padding:7px 9px;font-size:15px}#size,#osize{display:grid;grid-template-columns:repeat(6,1fr)}#size button,#osize button{grid-column:span 3}#size button:nth-child(-n+3),#osize button:nth-child(-n+3){grid-column:span 2}
+input[type=range]{appearance:none;width:100%;height:28px;background:none;margin:0;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--on) var(--f,0%),var(--btn) var(--f,0%))}input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.45)}
+#slot{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center}#slot svg{width:118px;display:block;border-radius:16px;background:var(--btn)}#slot b{display:block;font-size:16px}#slot b.hold{color:var(--hot)}#slot span{font-size:14px;color:var(--dim)}#slot .b{fill:#77818c;stroke:none}#slot .w{fill:#ffb547}#slot .wl{stroke:#241600;stroke-width:3}
+#nums{font-variant-numeric:tabular-nums}#nums div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}#nums div span{color:var(--dim);font-size:15px}#nums .lead{align-items:baseline}#nums .lead span{color:var(--ink);font-weight:600}#nums .lead b{font-size:30px;line-height:1.1}#nums p{margin:8px 0 0;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1 1 auto}#cmp{display:none}body.two #cmp{display:grid;gap:8px}
+#foot{position:fixed;left:16px;bottom:16px;right:344px;padding:14px 16px;display:grid;gap:10px}#foot .say{display:flex;gap:14px;align-items:center}#foot .say>div{flex:1;min-width:0}#st{font-size:22px;font-weight:700;margin:0;line-height:1.25;text-wrap:balance}#sc{margin:3px 0 0;font-size:17px;color:var(--dim);min-height:2.8em;max-width:72ch}
+.nav{width:48px;height:48px;border-radius:16px;font-size:24px;padding:0;flex:none}#dots{display:flex;gap:2px}#dots button{width:26px;min-height:24px;padding:0;background:none;position:relative}#dots button:after{content:"";position:absolute;left:3px;right:3px;top:10px;height:4px;border-radius:2px;background:var(--dim);opacity:.4}#dots button[aria-current=true]:after{background:var(--on);opacity:1}
+.time{display:grid;grid-template-columns:auto 1fr 214px;gap:12px;align-items:center}.time output{font-weight:600;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}.time .bar{position:relative}.time .bar:after{content:"";position:absolute;left:calc(22% + 5px);top:3px;width:2px;height:22px;background:var(--dim);opacity:.55;pointer-events:none}
+body.bare #panel{display:none}body.bare #foot{right:16px}
+.tg{font:600 15px "Plus Jakarta Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:rgba(10,13,17,.7);stroke-width:4px;stroke-linejoin:round}:root[data-light=true] .tg{stroke:rgba(255,255,255,.85)}.tg.big{font-size:24px;font-weight:700}.tg.hot{fill:var(--hot)}.tg.dim{fill:var(--dim)}.tg.head{font-size:17px;font-weight:700}
+line,path.arc{fill:none;stroke-linecap:round}.was{stroke:var(--sky);stroke-width:2;stroke-dasharray:2 7}.axis{stroke:var(--ink);stroke-width:2.5}.arc{stroke:var(--ink);stroke-width:2}.lvl{stroke:var(--sky);stroke-width:2;stroke-dasharray:7 6}.lvl.now{stroke:var(--hot);stroke-dasharray:none}.gap{stroke:var(--hot);stroke-width:4}.lead{stroke:var(--ink);stroke-width:1.5;opacity:.7}.split{stroke:var(--line);stroke-width:2}.cr{fill:rgba(0,0,0,.35);stroke:var(--ink);stroke-width:2.5}.cr2{fill:var(--ink)}.plate{fill:var(--card)}
+dialog[open]{display:flex}dialog{flex-direction:column;border:0;border-radius:24px;padding:22px 0;max-width:900px;width:calc(100% - 40px);max-height:86vh;overflow:hidden;background:#1a2028;color:var(--ink)}:root[data-light=true] dialog{background:#fff}dialog::backdrop{background:rgba(5,8,12,.66)}dialog h2{margin:0 0 6px;font-size:24px}dialog h3{margin:20px 0 4px;font-size:18px}dialog p,dialog li{color:var(--dim)}dialog table{width:100%;border-collapse:collapse;font-size:15px}dialog td,dialog th{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line)}dialog td:nth-child(2){font-weight:600}dialog td:nth-child(3){color:var(--dim)}.k{font-style:normal;font-weight:700;color:var(--ink)}.k.a{color:var(--hot)}#vbody{overflow:auto;padding:0 30px;scrollbar-width:thin}.x{position:absolute;top:18px;right:22px;z-index:1}#vbody h2{padding-right:110px}
+@media(max-width:860px){#panel{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:42vh}#foot{right:10px;left:10px;bottom:calc(42vh + 20px)}body.bare #foot{bottom:10px;right:10px}#sc{font-size:15px}#st{font-size:18px}.time{grid-template-columns:auto 1fr}.time output{grid-column:1/-1;text-align:left}}
+@media(max-height:760px){#panel{gap:11px;padding:14px}#sc{min-height:1.4em}#foot{padding:10px 14px;gap:6px}#nums div{padding:3px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Lower jaw with a 2x4 appliance in 3D. Drag to turn, scroll to zoom."></canvas><svg id="over" aria-hidden="true"></svg>
+<header><h1>Lower 2x4: torque</h1><div id="views"></div><button id="compare">Side by side</button><button id="roots">See roots</button><button id="vals">Values and limits</button><button id="hide">Hide controls</button><button id="full">Full screen</button></header>
+<aside id="panel" class="card">
+<section><h2>Wire in the slot</h2><div id="slot"></div></section>
+<section><h2 id="who">Lower left central</h2><div id="nums"></div></section>
+<section><h2>Wire</h2><div class="seg" id="mat" style="margin-bottom:6px"></div><div class="seg" id="size"></div></section>
+<section><h2>Slot</h2><div class="seg" id="slotw"></div></section>
+<section><h2><label for="force">Forward push, each incisor</label><output id="forceo"></output></h2><input type="range" id="force" min="10" max="60" step="5"></section>
+<section><h2><label for="dev">Lower right lateral started</label><output id="devo"></output></h2><input type="range" id="dev" min="-15" max="15" step="1"></section>
+<section><h2>Bracket torque</h2><div class="seg" id="presc"></div></section>
+<section class="row"><button id="light">Light room</button></section>
+<section id="cmp"><h2 style="margin:0">Left picture</h2><div class="seg" id="omat"></div><div class="seg" id="osize"></div></section>
+</aside>
+<footer id="foot" class="card"><div class="say"><button class="nav" id="prev" aria-label="Previous step">&#8249;</button><div aria-live="polite"><h2 id="st"></h2><p id="sc"></p></div><button class="nav" id="next" aria-label="Next step">&#8250;</button></div>
+<div class="time"><button id="play">Play</button><div class="bar"><input type="range" id="time" min="0" max="1" step="0.005" aria-label="From tied in, to levelled, to crowns pushed forward"></div><output id="timeo"></output></div><div id="dots"></div></footer>
+<dialog id="values"><button class="x">Close</button><div id="vbody"></div></dialog>
+<script id="jaw" type="application/json">/*JAW*/</script><script>/*CODE*/</script></body></html>

@@ -1,0 +1,1 @@
+import fs from 'fs';export const ed=(f,L)=>{let s=fs.readFileSync(f,'utf8');for(const [a,b] of L){const n=s.split(a).length-1;if(n!==1)throw Error(f+': '+n+' x '+a.slice(0,80));s=s.replace(a,()=>b)}fs.writeFileSync(f,s)};

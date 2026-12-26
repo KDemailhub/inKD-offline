@@ -1,0 +1,24 @@
+{
+  "appId": "app.inkd.offline",
+  "productName": "inKD",
+  "directories": { "output": "release", "buildResources": "build" },
+  "files": ["electron/**", "dist/**", "dist-server/**", "drizzle/**", "build/icon.ico", "package.json",
+    "!node_modules/@node-llama-cpp/win-x64-cuda*/**",
+    "!node_modules/@node-llama-cpp/{linux,mac,win-arm64}*/**",
+    "!node_modules/node-llama-cpp/llama/**/*.{cpp,h,hpp,c}"],
+  "asar": false,
+  "npmRebuild": false,
+  "electronLanguages": ["en-US", "en-GB"],
+  "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico" },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "inKD",
+    "artifactName": "inKD-Setup-${version}.${ext}",
+    "include": "build/installer.nsh",
+    "deleteAppDataOnUninstall": false
+  }
+}

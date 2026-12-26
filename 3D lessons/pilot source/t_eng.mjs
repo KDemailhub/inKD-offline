@@ -1,0 +1,10 @@
+// the same tooth in the user's own engine
+import fs from 'fs';import {createRequire} from 'module';import * as M from './src/mech.js';import {setup,reading} from './src/geom.js';
+const A=process.argv[2],SE=createRequire(import.meta.url)(A+'/js/simengine.js'),j=n=>JSON.parse(fs.readFileSync(A+'/data/sim/'+n+'.json'));const E=SE.create({mechanics:j('mechanics'),wires:j('wires'),teeth:j('teeth'),bone:j('bone'),rates:j('rates'),functional:j('functional'),growth:j('growth')});
+console.log(Object.keys(E).join(' '));
+for(const s of ['016x022','017x025','019x025','021x025'])console.log(s,'play: theirs',E.torquePlay(.022,s).toFixed(2),'mine',(M.play(.022,s)*M.R2D).toFixed(2));
+const g=E.toothGeom(31,{bracketFromEdge:3.5}),r=E.response(g,30*M.G,0);console.log('engine: lever',g.b.toFixed(2),'turns about a point',r.crotApicalToCRes.toFixed(2),'mm below the centre of resistance:',r.type);
+const jaw=JSON.parse(fs.readFileSync('out/jaw.json')).hd,s=setup(jaw,{}),run=M.run({...s,material:'NiTi',size:'014',slot:.022,force_g:30,maxPush:1}),e=run.log.at(-1).st[2],t=run.teeth[2];console.log('mine:   lever',Math.hypot(t.s[1]*Math.cos(t.long)+t.s[0]*Math.sin(t.long)).toFixed(2),'turns about a point',(e.x/Math.sin(e.a)).toFixed(2),'mm below');
+const f=(v,d=2)=>v.toFixed(d).padStart(7);
+console.log('one incisor (42) starts 12 deg more upright; no push, wire left to work');
+for(const [mat,size] of [['NiTi','016'],['SS','016x022'],['SS','019x025'],['SS','021x025']]){const o={material:mat,size,slot:.022,force_g:0,start:{42:-12}},s=setup(jaw,o),r=M.run({...s,...o});for(const [n,e] of [['tied in',r.log[0]],['levelled',r.log.filter(l=>l.phase===1).at(-1)]]){const E=e.st.map((q,i)=>s.teeth[i].c[1]+q.y+s.teeth[i].edge[1]*Math.cos(q.a)-s.teeth[i].edge[0]*Math.sin(q.a));const Sl=e.st.map((q,i)=>s.teeth[i].c[1]+q.slot[1]);console.log((mat+' '+size).padEnd(12),n.padEnd(9),'edge height',E.map(v=>f(v)).join(''),'| slot height',Sl.map(v=>f(v)).join(''),'| lean',e.st.map((q,i)=>f((s.teeth[i].long+q.a)*M.R2D,1)).join(''),'| couple',e.st.map(q=>f(q.M)).join(''),'V g',e.st.map(q=>f(q.V/M.G,1)).join(''))}}

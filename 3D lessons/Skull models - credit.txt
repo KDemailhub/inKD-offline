@@ -1,0 +1,4 @@
+Skull models: made from the bones in "How the face grows".
+Bones: BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 JP.
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+The adapted shapes are under the same licence. Keep this credit when you share or publish them.

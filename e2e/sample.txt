@@ -1,0 +1,12 @@
+Primary Stability
+Primary stability is the mechanical engagement of the implant with bone at the time of placement. It depends on bone density, implant design and surgical technique.
+• Insertion torque of 35 Ncm or more is commonly used for immediate loading.
+• Under-preparation of the osteotomy can increase torque in soft bone.
+Excessive torque may compress bone and cause necrosis, so values above 70 Ncm are usually avoided.
+
+Secondary Stability
+Secondary stability develops as new bone forms on the implant surface. It rises as primary stability falls, and total stability is lowest at about three to four weeks after placement.
+Patients should avoid overloading the implant during this period.
+
+Measuring Stability
+Resonance frequency analysis reports an implant stability quotient (ISQ) from 1 to 100. Values above 70 suggest high stability, while values below 60 suggest low stability.

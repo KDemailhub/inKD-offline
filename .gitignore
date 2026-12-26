@@ -1,0 +1,46 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Offline edition
+dist-server
+release
+models
+
+# Never in the repository: the library (may hold patient material), keys, large files
+inKD Data*/
+inKD backup*/
+inKD automatic backup*/
+secret.key
+.env
+.env.*
+!.env.example
+*.pem
+*.gguf
+*.exe
+bucket-media-files*
+courseminds-export*
+# Old screenshots of other systems and a voice sample nobody has checked; the app does not use them
+public/assets/aistudio/
+public/samples/Dr_Kartik_Voice.mp3

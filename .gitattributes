@@ -1,0 +1,4 @@
+# Same line endings on every computer; one test and the offline viewer depend on it.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.nsh text eol=crlf
